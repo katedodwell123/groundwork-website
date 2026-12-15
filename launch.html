@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261215a">
+<link rel="stylesheet" href="css/style.css?v=20261215b">
 </head>
 <body>
 
@@ -68,12 +68,7 @@
         <div class="card"><h3>Public sector teams</h3><p>You work in central or local government, the NHS, an arm's-length body or the wider public and third sector, and you have a problem you would like help with, or a solution worth sharing.</p></div>
       </div>
       <p class="lede-sm" style="margin-top:18px;font-size:16px">Founding places are now full, but the community is open to everyone. Members get session invites, the mailing list and our WhatsApp groups.</p>
-      <div class="launch-grid" style="margin-top:28px">
-        <div>
-          <h3 style="margin:0 0 8px">Join without coming to the launch</h3>
-          <p>Use this form to join Groundwork. If you would also like to come to the launch evening, use the launch form further down instead: it lets you do both.</p>
-        </div>
-        <form id="join-form" class="launch-form" novalidate>
+      <form id="join-form" class="launch-form join-grid" novalidate>
           <label>Full name<input type="text" name="name" autocomplete="name" required></label>
           <label>Email<input type="email" name="email" autocomplete="email" required></label>
           <label>Organisation<input type="text" name="org" autocomplete="organization"></label>
@@ -84,12 +79,11 @@
             <label class="check"><input type="radio" name="kind" value="Public sector"><span>Public sector</span></label>
             <label class="check"><input type="radio" name="kind" value="A bit of both"><span>A bit of both</span></label>
           </fieldset>
-          <label>What would you bring to Groundwork, or what would you like help with? <span class="hint">Optional. For example, something you build or maintain in the open, or a problem your organisation would like to solve.</span><textarea name="why" maxlength="600"></textarea></label>
-          <label class="check"><input type="checkbox" name="consent" required><span>I agree to Groundwork using these details to add me to the mailing list and contact me about the community, as set out in the privacy notice below.</span></label>
-          <div><button class="btn btn-lime" type="submit">Ask to join</button></div>
-          <p class="form-msg" id="join-msg" role="status"></p>
+          <label class="why">What would you bring to Groundwork, or what would you like help with? <span class="hint">Optional. For example, something you build or maintain in the open, or a problem your organisation would like to solve.</span><textarea name="why" maxlength="600"></textarea></label>
+          <label class="check full"><input type="checkbox" name="consent" required><span>I agree to Groundwork using these details to add me to the mailing list and contact me about the community, as set out in the privacy notice below.</span></label>
+          <div class="full"><button class="btn btn-lime" type="submit">Ask to join</button></div>
+          <p class="form-msg full" id="join-msg" role="status"></p>
         </form>
-      </div>
     </div>
   </section>
 
