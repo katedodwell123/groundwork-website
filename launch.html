@@ -67,7 +67,29 @@
         <div class="card"><h3>Builders</h3><p>You build in the open, or want to, and you would like your skills to help solve real public sector problems. You might work in a start-up, a large tech company, a university, a charity or government itself.</p></div>
         <div class="card"><h3>Public sector teams</h3><p>You work in central or local government, the NHS, an arm's-length body or the wider public and third sector, and you have a problem you would like help with, or a solution worth sharing.</p></div>
       </div>
-      <p class="lede-sm" style="margin-top:18px;font-size:16px">Founding places are now full, but the community is open to everyone. Members get session invites, the mailing list and our WhatsApp groups. Use the form below to join, with or without coming to the launch.</p>
+      <p class="lede-sm" style="margin-top:18px;font-size:16px">Founding places are now full, but the community is open to everyone. Members get session invites, the mailing list and our WhatsApp groups.</p>
+      <div class="launch-grid" style="margin-top:28px">
+        <div>
+          <h3 style="margin:0 0 8px">Join without coming to the launch</h3>
+          <p>Use this form to join Groundwork. If you would also like to come to the launch evening, use the launch form further down instead: it lets you do both.</p>
+        </div>
+        <form id="join-form" class="launch-form" novalidate>
+          <label>Full name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Organisation<input type="text" name="org" autocomplete="organization"></label>
+          <label>Role<input type="text" name="role" autocomplete="organization-title"></label>
+          <fieldset class="choice">
+            <legend>Which describes you best?</legend>
+            <label class="check"><input type="radio" name="kind" value="Builder"><span>Builder</span></label>
+            <label class="check"><input type="radio" name="kind" value="Public sector"><span>Public sector</span></label>
+            <label class="check"><input type="radio" name="kind" value="A bit of both"><span>A bit of both</span></label>
+          </fieldset>
+          <label>What would you bring to Groundwork, or what would you like help with? <span class="hint">Optional. For example, something you build or maintain in the open, or a problem your organisation would like to solve.</span><textarea name="why" maxlength="600"></textarea></label>
+          <label class="check"><input type="checkbox" name="consent" required><span>I agree to Groundwork using these details to add me to the mailing list and contact me about the community, as set out in the privacy notice below.</span></label>
+          <div><button class="btn btn-lime" type="submit">Ask to join</button></div>
+          <p class="form-msg" id="join-msg" role="status"></p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -110,10 +132,10 @@
       <h2>Privacy notice</h2>
       <div class="privacy-body">
         <p><b>Who we are.</b> Groundwork is an independent, open-source community for public sector data and AI, chaired by Dr Laura Gilbert CBE. Emrys Health hosts Groundwork and is the data controller for the details you send us. Contact us about your data at <a href="mailto:info@groundworkuk.tech">info@groundworkuk.tech</a>.</p>
-        <p><b>What we collect.</b> The details you send us: your name, email address, organisation, role, whether you are a member or would like to join, and anything you choose to tell us about your interest.</p>
+        <p><b>What we collect.</b> The details you send us through either form on this page: your name, email address, organisation, role, whether you are a member or would like to join, and anything you choose to tell us about your interest.</p>
         <p><b>Why we use it.</b> To consider your interest, to invite you if a place is available, to send you entry details and, if you ask to join, to add you to the Groundwork mailing list. If you are invited, we may share your name with the House of Lords so you can be admitted. We use your details on the basis of your consent, which you can withdraw at any time by emailing us.</p>
         <p><b>What we do not do.</b> We do not sell your details, pass them to sponsors or use them for marketing. We will only add you to our mailing list if you ask to join.</p>
-        <p><b>How long we keep it.</b> We delete your registration within three months after the launch, unless you ask to join the Groundwork community.</p>
+        <p><b>How long we keep it.</b> We delete launch registrations within three months after the launch, unless you ask to join the Groundwork community. If you join, we keep your details for as long as you are a member, and delete them when you ask to leave.</p>
         <p><b>Your rights.</b> You can ask to see, correct or delete the details we hold about you, or withdraw your consent, by emailing us. If you are unhappy with how we have handled your data, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>.</p>
       </div>
     </div>
@@ -121,6 +143,18 @@
 </main>
 
 <script>
+(function(){
+  var f=document.getElementById('join-form'),m=document.getElementById('join-msg');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f),name=(d.get('name')||'').trim(),email=(d.get('email')||'').trim();
+    if(!name||!/^\S+@\S+\.\S+$/.test(email)){m.textContent='Please add your full name and a working email address.';return}
+    if(!d.get('consent')){m.textContent='Please tick the box to agree to the privacy notice.';return}
+    var body=['Name: '+name,'Email: '+email,'Organisation: '+(d.get('org')||''),'Role: '+(d.get('role')||''),'I am: '+(d.get('kind')||''),'What I would bring or would like help with: '+(d.get('why')||''),'','I would like to join Groundwork. I agree to Groundwork using these details as set out in the privacy notice at groundworkuk.tech/launch.html.'].join('\n');
+    window.location.href='mailto:info@groundworkuk.tech?subject='+encodeURIComponent('Joining Groundwork, '+name)+'&body='+encodeURIComponent(body);
+    m.textContent='Your email app should now open with your details filled in. Please press send.';
+  });
+})();
 (function(){
   var f=document.getElementById('interest'),m=document.getElementById('form-msg'),
       w=document.getElementById('why-wrap'),wl=document.getElementById('why-label'),wh=document.getElementById('why-hint');
